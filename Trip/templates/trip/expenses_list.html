@@ -1,0 +1,148 @@
+{% extends 'trip/base.html' %}
+{% load static %}
+{% load i18n %}
+
+{% block content %}
+<div id="colorlib-main" class="p-4" style="padding-left: 280px; padding-top: 50px;">
+  <div class="container">
+
+   <!-- Sarlavha va qo‘shish tugmasi -->
+<div class="container-fluid mb-4">
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+        <h2 class="fw-bold m-0 d-flex align-items-center" style="color: #2432ce;">
+            <i class="fas fa-wallet me-2"></i> {% trans "Xarajatlar" %}
+          </h2>
+      <a href="{% url 'expense_create' %}" 
+         class="btn btn-success shadow-sm">
+        <i class="fas fa-plus"></i> {% trans "Qo‘shish" %}
+      </a>
+    </div>
+  </div>
+  
+
+    <!-- Xarajatlar -->
+    <div class="row g-4">
+      {% for expense in expenses %}
+      <div class="col-md-6 col-lg-4">
+        <div class="card h-100 shadow-sm expense-card">
+          <div class="card-body d-flex flex-column">
+            <!-- Nomi -->
+            <h5 class="card-title fw-bold text-white">
+              {% if request.LANGUAGE_CODE == 'uz' %}
+                {{ expense.title_uz }}
+              {% elif request.LANGUAGE_CODE == 'ru' %}
+                {{ expense.title_ru }}
+              {% elif request.LANGUAGE_CODE == 'en' %}
+                {{ expense.title_en }}
+              {% endif %}
+            </h5>
+
+            <!-- Narxi -->
+            <p class="small text-light mb-2">
+              <i class="fas fa-coins me-1 text-warning"></i> {{ expense.price }} so‘m
+            </p>
+
+            <!-- Izoh -->
+            <p class="text-white-80 mb-3 flex-grow-1">
+              {% if request.LANGUAGE_CODE == 'uz' %}
+                {{ expense.comment_uz|default:"-" }}
+              {% elif request.LANGUAGE_CODE == 'ru' %}
+                {{ expense.comment_ru|default:"-" }}
+              {% elif request.LANGUAGE_CODE == 'en' %}
+                {{ expense.comment_en|default:"-" }}
+              {% endif %}
+            </p>
+
+            <!-- Pastda turadigan status va sana -->
+            <div class="mt-auto pt-2 border-top border-light d-flex justify-content-between align-items-center">
+              <span class="badge bg-light text-primary fw-semibold">
+                <i class="fas fa-flag me-1"></i> {{ expense.status }}
+              </span>
+              <small class="text-white-60">
+                <i class="fas fa-calendar-alt me-1"></i> {{ expense.added_date|date:"Y-m-d H:i" }}
+              </small>
+            </div>
+          </div>
+
+          <!-- Amallar -->
+          <div class="card-footer bg-transparent border-0 d-flex justify-content-between">
+            <a href="{% url 'expense_edit' expense.id %}" class="btn btn-sm btn-light text-primary">
+              <i class="fas fa-edit"></i>
+            </a>
+            <button type="button" class="btn btn-sm btn-light text-danger" onclick="openDeleteModal({{ expense.id }})">
+              <i class="fas fa-trash"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+      {% empty %}
+      <div class="col-12">
+        <div class="alert alert-info text-center">
+          {% trans "Hozircha xarajatlar yo‘q." %}
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+
+    <!-- O‘chirish modal -->
+    <div id="deleteModal" class="modal-overlay">
+      <div class="modal-content">
+        <h5 class="mb-3">{% trans "Rostdan ham ushbu xarajatni o‘chirmoqchimisiz?" %}</h5>
+        <form id="deleteForm" method="post">
+          {% csrf_token %}
+          <div class="d-flex justify-content-end gap-2">
+            <button type="button" class="btn btn-secondary" onclick="closeDeleteModal()">{% trans "Bekor qilish" %}</button>
+            <button type="submit" class="btn btn-danger">{% trans "O‘chirish" %}</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- CSS -->
+    <style>
+      .expense-card {
+        background: linear-gradient(145deg, #007BFF, #2f15f9);
+        border-radius: 15px;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+        color: #fff;
+      }
+      .expense-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 20px rgba(0, 123, 255, 0.3);
+      }
+      .modal-overlay {
+        display: none;
+        position: fixed;
+        top: 0; left: 0; right: 0; bottom: 0;
+        background-color: rgba(0,0,0,0.5);
+        z-index: 999;
+        justify-content: center;
+        align-items: center;
+      }
+      .modal-content {
+        background: #fff;
+        padding: 25px 30px;
+        border-radius: 12px;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        width: 100%;
+        max-width: 400px;
+        text-align: center;
+      }
+    </style>
+
+    <!-- JS -->
+    <script>
+      function openDeleteModal(expenseId) {
+        const modal = document.getElementById('deleteModal');
+        const form = document.getElementById('deleteForm');
+        form.action = `/expenses/${expenseId}/delete/`;
+        modal.style.display = 'flex';
+      }
+      function closeDeleteModal() {
+        document.getElementById('deleteModal').style.display = 'none';
+      }
+    </script>
+
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,179 @@
+{% extends 'trip/base.html' %}
+{% load static %}
+{% load i18n %}
+
+{% block content %}
+<div id="colorlib-main" class="p-4" style="padding-left: 280px; padding-top: 50px;">
+  <div class="container">
+
+    <!-- Sarlavha va qo‘shish tugmasi -->
+    <div class="container-fluid mb-4">
+      <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+        <h2 class="fw-bold m-0 d-flex align-items-center" style="color: #2432ce;">
+          <i class="fas fa-plane-departure me-2"></i> {% trans "Sayohatlar" %}
+        </h2>
+        <a href="{% url 'tour_create' %}" class="btn btn-success shadow-sm">
+          <i class="fas fa-plus"></i> {% trans "Qo‘shish" %}
+        </a>
+      </div>
+    </div>
+
+    <!-- Kartalar -->
+    <div class="row g-4">
+      {% for tour in tours %}
+      <div class="col-md-6 col-lg-4">
+        <div class="card h-100 shadow-sm tour-card">
+          {% if tour.image %}
+          <img src="{{ tour.image.url }}" class="card-img-top" style="height: 200px; object-fit: cover; cursor: pointer;" onclick="showFullImage(this.src)">
+          {% else %}
+          <div class="d-flex align-items-center justify-content-center bg-light" style="height: 200px;">
+            <span class="text-muted">{% trans "Rasm yo‘q" %}</span>
+          </div>
+          {% endif %}
+
+          <div class="card-body d-flex flex-column">
+            <!-- Sayohat nomi -->
+            <h5 class="fw-bold text-white">
+              {% if request.LANGUAGE_CODE == 'uz' %}
+                {{ tour.title_uz }}
+              {% elif request.LANGUAGE_CODE == 'ru' %}
+                {{ tour.title_ru }}
+              {% elif request.LANGUAGE_CODE == 'en' %}
+                {{ tour.title_en }}
+              {% endif %}
+            </h5>
+
+            <!-- Ta'rifi -->
+            <p class="small text-white-80 mb-3 flex-grow-1">
+              {% if request.LANGUAGE_CODE == 'uz' %}
+                {{ tour.description_uz|truncatewords:15 }}
+              {% elif request.LANGUAGE_CODE == 'en' %}
+                {{ tour.description_en|truncatewords:15 }}
+              {% elif request.LANGUAGE_CODE == 'ru' %}
+                {{ tour.description_ru|truncatewords:15 }}
+              {% endif %}
+            </p>
+
+            <!-- Pastda turadigan status va sana -->
+            <div class="mt-auto pt-2 border-top border-light d-flex justify-content-between align-items-center">
+              <span class="badge bg-light text-primary fw-semibold">
+                <i class="fas fa-info-circle me-1"></i>
+                {% if request.LANGUAGE_CODE == 'uz' %}
+                  {{ tour.status.status_uz }}
+                {% elif request.LANGUAGE_CODE == 'ru' %}
+                  {{ tour.status.status_ru }}
+                {% elif request.LANGUAGE_CODE == 'en' %}
+                  {{ tour.status.status_en }}
+                {% endif %}
+              </span>
+              <div class="d-flex flex-column small text-white-60">
+                <div>
+                  
+                  <span class="fw-semibold">{% trans "Boshlanish" %}:</span>
+                  {{ tour.start_date|date:"Y-m-d" }}
+                </div>
+                <div>
+                  
+                  <span class="fw-semibold">{% trans "Tugash" %}:</span>
+                  {{ tour.end_date|date:"Y-m-d" }}
+                </div>
+              </div>
+              
+            </div>
+          </div>
+
+          <!-- Amallar -->
+          <div class="card-footer bg-transparent border-0 d-flex justify-content-between">
+            <a href="{% url 'tour_edit' tour.id %}" class="btn btn-sm btn-light text-primary">
+              <i class="fas fa-edit"></i>
+            </a>
+            <button type="button" class="btn btn-sm btn-light text-danger" onclick="openDeleteModal({{ tour.id }})">
+              <i class="fas fa-trash"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+      {% empty %}
+      <div class="col-12">
+        <div class="alert alert-info text-center">{% trans "Hozircha sayohatlar yo‘q." %}</div>
+      </div>
+      {% endfor %}
+    </div>
+
+    <!-- Modal (katta rasm) -->
+    <div id="imageModal" class="modal-overlay">
+      <img id="fullImage" alt="Katta rasm" style="max-width: 90vw; max-height: 90vh; border-radius: 10px;">
+      <span onclick="closeImageModal()" style="position:absolute; top:20px; right:30px; font-size:35px; font-weight:bold; color:white; cursor:pointer;">&times;</span>
+    </div>
+
+    <!-- O‘chirish modal -->
+    <div id="deleteModal" class="modal-overlay">
+      <div class="modal-content">
+        <h5 class="mb-3">{% trans "Rostdan ham ushbu sayohatni o‘chirmoqchimisiz?" %}</h5>
+        <form id="deleteForm" method="post">
+          {% csrf_token %}
+          <div class="d-flex justify-content-end gap-2">
+            <button type="button" class="btn btn-secondary" onclick="closeDeleteModal()">{% trans "Bekor qilish" %}</button>
+            <button type="submit" class="btn btn-danger">{% trans "O‘chirish" %}</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- CSS -->
+    <style>
+      .tour-card {
+        background: linear-gradient(145deg, #007BFF, #2f15f9);
+        border-radius: 15px;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+        color: #fff;
+      }
+      .tour-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 20px rgba(0, 123, 255, 0.3);
+      }
+      .modal-overlay {
+        display: none;
+        position: fixed;
+        top: 0; left: 0; right: 0; bottom: 0;
+        background-color: rgba(0,0,0,0.5);
+        z-index: 999;
+        justify-content: center;
+        align-items: center;
+        
+      }
+     
+      .modal-content {
+        background: #fff;
+        padding: 25px 30px;
+        border-radius: 12px;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        width: 100%;
+        max-width: 400px;
+        text-align: center;
+      }
+    </style>
+
+    <!-- JS -->
+    <script>
+      function showFullImage(src) {
+        document.getElementById('fullImage').src = src;
+        document.getElementById('imageModal').style.display = 'flex';
+      }
+      function closeImageModal() {
+        document.getElementById('imageModal').style.display = 'none';
+      }
+      function openDeleteModal(tourId) {
+        const modal = document.getElementById('deleteModal');
+        const form = document.getElementById('deleteForm');
+        form.action = `/tours/${tourId}/delete/`;
+        modal.style.display = 'flex';
+      }
+      function closeDeleteModal() {
+        document.getElementById('deleteModal').style.display = 'none';
+      }
+    </script>
+
+  </div>
+</div>
+{% endblock %}

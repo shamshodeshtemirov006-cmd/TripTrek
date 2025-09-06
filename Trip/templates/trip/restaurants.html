@@ -1,0 +1,50 @@
+{% extends 'trip/base.html' %}
+{% load static %}
+{% load i18n %}
+
+{% block content %}
+<div id="colorlib-main">
+    <section class="ftco-section ftco-no-pt ftco-no-pb bg-light">
+    <div class="container px-0">
+        <div class="row no-gutters">
+            {% for restaurant in restaurants %}
+            <div class="col-md-4 d-flex">
+                    <div class="blog-entry ftco-animate active">
+                        <div class="carousel-blog owl-carousel">
+              <div class="item">
+                  <a href="{% url 'restaurant_detail' restaurant.id %}" class="img" style="background-image: url({{restaurant.image_1.url}});"></a>
+              </div>
+              <div class="item">
+                  <a href="{% url 'restaurant_detail' restaurant.id %}" class="img" style="background-image: url({{restaurant.image_2.url}});"></a>
+              </div>              
+            </div>
+                        <div class="text p-4">
+              <h3 class="mb-2"><a href="{% url 'restaurant_detail' restaurant.id %}">
+                {% if request.LANGUAGE_CODE == 'uz' %}
+                {{restaurant.title_uz}}
+                {% elif request.LANGUAGE_CODE == 'ru' %}
+                {{restaurant.title_ru}}
+                {% elif request.LANGUAGE_CODE == 'en' %}
+                {{restaurant.title_en}}
+                {% endif %}
+                </a></h3>
+              <div class="meta-wrap">
+                                <p class="meta">
+                      <span><i class="icon-calendar mr-2"></i>{{ restaurant.created_date|date:"Y-m-d" }}</span>
+                      <span><a href="{% url 'restaurant_detail' restaurant.id %}"><i class="icon-restaurant mr-2"></i>{% trans "Restoran" %}</a></span>
+                      <span><i class="icon-comment2 mr-2"></i>{{ restaurant.comments.count }} {% trans "Comments" %}</span>
+                  </p>
+              </div>
+              <p><a href="{% url 'restaurant_detail' restaurant.id %}" class="btn-custom">{% trans "Read More" %} <span class="ion-ios-arrow-forward"></span></a></p>
+            </div>
+                    </div>
+                </div>
+                {% endfor %}
+              
+        </div>
+    </div>
+</section>
+</div><!-- END COLORLIB-MAIN -->
+
+
+{% endblock %}

@@ -1,0 +1,239 @@
+{% extends 'trip/base.html' %}
+{% load static %}
+{% load i18n %}
+
+{% block content %}
+<div id="colorlib-main" class="p-4" style="padding-left: 280px; padding-top: 50px;">
+
+    <style>
+        .modern-form {
+            background: #ffffff;
+            padding: 32px;
+            border-radius: 16px;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.05);
+            border-top: 5px solid #0d6efd;
+        }
+
+        .modern-form .form-label {
+            font-weight: 600;
+            color: #0d6efd;
+        }
+
+        .modern-form input,
+        .modern-form select,
+        .modern-form textarea {
+            border-radius: 12px;
+            border: 1px solid #ccc;
+            padding: 12px 16px;
+            font-size: 15px;
+            width: 100%;
+            transition: all 0.2s ease-in-out;
+            background-color: #fdfdfd;
+        }
+
+        .modern-form input:focus,
+        .modern-form select:focus,
+        .modern-form textarea:focus {
+            border-color: #0d6efd;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(13, 110, 253, 0.15);
+            background-color: #fff;
+        }
+
+        /* Tavsif maydoni */
+        .modern-form textarea {
+            min-height: 180px;
+            resize: vertical;
+            line-height: 1.5;
+        }
+
+        /* Fayl yuklash */
+        .upload-box {
+            border: 2px dashed #0d6efd;
+            border-radius: 10px;
+            padding: 15px 20px;
+            text-align: center;
+            background: #f8faff;
+            cursor: pointer;
+            transition: background-color 0.3s ease, border-color 0.3s ease;
+            max-width: 250px;
+            margin: 0 auto; /* markazlashtirish */
+            font-size: 0.9rem;
+            user-select: none;
+        }
+
+        .upload-box:hover {
+            background: #e4edff;
+            border-color: #0a58ca;
+        }
+
+        .upload-box i {
+            font-size: 1.5rem;
+            color: #0d6efd;
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        .upload-box p {
+            margin: 0;
+            color: #0d6efd;
+            font-weight: 600;
+        }
+
+        /* Rasm oldindan ko‘rinishi */
+        .img-preview {
+            max-height: 150px;
+            max-width: 250px;
+            border-radius: 12px;
+            object-fit: cover;
+            border: 2px solid #e9ecef;
+            margin: 15px auto 0;
+            display: block;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        /* Fayl inputini yashirish */
+        input[type="file"] {
+            display: none;
+        }
+
+    </style>
+
+    <div class="container py-4">
+        <!-- Sarlavha va orqaga tugma -->
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2 class="text-primary fw-bold m-0">
+                {% if request.LANGUAGE_CODE == 'uz' %}
+                    {{ title_uz }}
+                {% elif request.LANGUAGE_CODE == 'ru' %}
+                    {{ title_ru }}
+                {% elif request.LANGUAGE_CODE == 'en' %}
+                    {{ title_en }}
+                {% endif %}
+            </h2>
+            <a href="{% url 'tours' %}" class="btn btn-outline-primary rounded-pill">
+                <i class="fas fa-arrow-left me-1"></i> {% trans "Orqaga" %}
+            </a>
+        </div>
+
+        <!-- Forma -->
+        <form method="post" enctype="multipart/form-data" class="modern-form">
+            {% csrf_token %}
+            <div class="row g-4">
+                
+                <!-- Sarlavha -->
+                <div class="col-md-6">
+                    <label class="form-label">
+                        {% if request.LANGUAGE_CODE == 'uz' %}{% trans "Sarlavha" %} (UZ){% endif %}
+                        {% if request.LANGUAGE_CODE == 'en' %}{% trans "Sarlavha" %} (EN){% endif %}
+                        {% if request.LANGUAGE_CODE == 'ru' %}{% trans "Sarlavha" %} (RU){% endif %}
+                    </label>
+                    {% if request.LANGUAGE_CODE == 'uz' %}
+                        {{ form.title_uz }}
+                    {% elif request.LANGUAGE_CODE == 'en' %}
+                        {{ form.title_en }}
+                    {% elif request.LANGUAGE_CODE == 'ru' %}
+                        {{ form.title_ru }}
+                    {% endif %}
+                </div>
+
+                <!-- Status -->
+                <div class="col-md-6">
+                    <label class="form-label">{% trans "Sayohat statusi" %}</label>
+                    {{ form.status }}
+                </div>
+
+                <!-- Boshlanish sanasi -->
+                <div class="col-md-6">
+                    <label class="form-label">{% trans "Boshlanish sanasi" %}</label>
+                    {{ form.start_date }}
+                </div>
+
+                <!-- Tugash sanasi -->
+                <div class="col-md-6">
+                    <label class="form-label">{% trans "Tugash sanasi" %}</label>
+                    {{ form.end_date }}
+                </div>
+
+                <!-- Tavsif -->
+                <div class="col-12">
+                    <label class="form-label">
+                        {% if request.LANGUAGE_CODE == 'uz' %}{% trans "Tavsif" %} (UZ){% endif %}
+                        {% if request.LANGUAGE_CODE == 'en' %}{% trans "Tavsif" %} (EN){% endif %}
+                        {% if request.LANGUAGE_CODE == 'ru' %}{% trans "Tavsif" %} (RU){% endif %}
+                    </label>
+                    {% if request.LANGUAGE_CODE == 'uz' %}
+                        <textarea name="description_uz" class="form-control modern-textarea" placeholder="{% trans 'Sayohat haqida qisqacha maʼlumot kiriting...' %}">{{ form.description_uz.value }}</textarea>
+                    {% elif request.LANGUAGE_CODE == 'en' %}
+                        <textarea name="description_en" class="form-control modern-textarea" placeholder="{% trans 'Enter a short description about the tour...' %}">{{ form.description_en.value }}</textarea>
+                    {% elif request.LANGUAGE_CODE == 'ru' %}
+                        <textarea name="description_ru" class="form-control modern-textarea" placeholder="{% trans 'Введите краткое описание тура...' %}">{{ form.description_ru.value }}</textarea>
+                    {% endif %}
+                </div>
+
+                <style>
+                .modern-textarea {
+                    border-radius: 12px;
+                    border: 1px solid #ccc;
+                    padding: 12px 16px;
+                    font-size: 15px;
+                    width: 100%;
+                    min-height: 180px;
+                    resize: vertical;
+                    transition: all 0.2s ease-in-out;
+                    background-color: #fdfdfd;
+                    line-height: 1.5;
+                    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+                }
+
+                .modern-textarea:focus {
+                    border-color: #0d6efd;
+                    outline: none;
+                    box-shadow: 0 0 0 3px rgba(13, 110, 253, 0.15);
+                    background-color: #fff;
+                }
+                </style>
+
+                <!-- Rasm yuklash -->
+                <div class="col-12">
+                    <label class="form-label">{% trans "Sayohat rasmi" %}</label>
+                    <label class="upload-box" for="id_image">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                        <p>{% trans "Rasm yuklash yoki o'zgartirish" %}</p>
+                    </label>
+                    {% if form.instance.image %}
+                        <img src="{{ form.instance.image.url }}" alt="Rasm" class="img-preview">
+                    {% endif %}
+                    {{ form.image }}
+                </div>
+            </div>
+
+            <!-- Saqlash tugmasi -->
+            <div class="text-end mt-4">
+                <button type="submit" class="btn btn-primary px-4">
+                    <i class="fas fa-save me-1"></i> {% trans "Saqlash" %}
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- JS: Rasm preview -->
+<script>
+    document.getElementById('id_image').addEventListener('change', function (event) {
+        let reader = new FileReader();
+        reader.onload = function () {
+            let img = document.querySelector('.img-preview');
+            if (!img) {
+                img = document.createElement('img');
+                img.classList.add('img-preview');
+                document.querySelector('.upload-box').after(img);
+            }
+            img.src = reader.result;
+        };
+        if (event.target.files[0]) {
+            reader.readAsDataURL(event.target.files[0]);
+        }
+    });
+</script>
+{% endblock %}

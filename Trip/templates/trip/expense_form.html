@@ -1,0 +1,162 @@
+{% extends 'trip/base.html' %}
+{% load static %}
+{% load i18n %}
+{% block content %}
+<style>
+    form .form-label {
+        font-weight: 600;
+      }
+      
+      form .form-control {
+        border-radius: 6px;
+        padding: 10px 12px;
+        border: 1px solid #ccc;
+        transition: 0.3s ease;
+      }
+      
+      form .form-control:focus {
+        border-color: #28a745;
+        box-shadow: 0 0 6px rgba(40, 167, 69, 0.2);
+      }
+      
+      @media (max-width: 768px) {
+        form .col-md-6 {
+          max-width: 100%;
+          flex: 0 0 100%;
+        }
+      }
+      
+</style>
+<div id="colorlib-main" class="p-4" style="padding-left: 280px; padding-top: 50px;">
+    <div class="container">
+        <div class="card shadow-sm">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">
+                    {% if form.instance.pk %}
+                        {% trans "Xarajatni tahrirlash" %}
+                    {% else %}
+                        {% trans "Yangi xarajat qo‘shish" %} 
+                    {% endif %}
+                </h4>
+            </div>
+            <div class="card-body">
+                <form method="post" enctype="multipart/form-data">
+                  {% csrf_token %}
+              
+                  <div class="row">
+                    <!-- Title UZ -->
+                     {% if request.LANGUAGE_CODE == 'uz' %}
+                    <div class="mb-4 col-md-6">
+                      <label for="{{ form.title_uz.id_for_label }}" class="form-label fw-semibold">Xarajat nomi</label>
+                      {{ form.title_uz }}
+                      {% if form.title_uz.errors %}
+                        <div class="text-danger small mt-1">
+                          {{ form.title_uz.errors|striptags }}
+                        </div>
+                      {% endif %}
+                    </div>
+
+              
+                    <!-- Title EN -->
+                     {% elif request.LANGUAGE_CODE == 'en' %}
+                    <div class="mb-4 col-md-6">
+                      <label for="{{ form.title_en.id_for_label }}" class="form-label fw-semibold">Expense name</label>
+                      {{ form.title_en }}
+                      {% if form.title_en.errors %}
+                        <div class="text-danger small mt-1">
+                          {{ form.title_en.errors|striptags }}
+                        </div>
+                      {% endif %}
+                    </div>
+              
+                    <!-- Title RU -->
+                     {% elif request.LANGUAGE_CODE == 'ru' %}
+                    <div class="mb-4 col-md-6">
+                      <label for="{{ form.title_ru.id_for_label }}" class="form-label fw-semibold">Название расхода</label>
+                      {{ form.title_ru }}
+                      {% if form.title_ru.errors %}
+                        <div class="text-danger small mt-1">
+                          {{ form.title_ru.errors|striptags }}
+                        </div>
+                      {% endif %}
+                    </div>
+                    {% endif %}
+                    <!-- Price -->
+                    <div class="mb-4 col-md-6">
+                      <label for="{{ form.price.id_for_label }}" class="form-label fw-semibold">{% trans "Narxi" %}</label>
+                      {{ form.price }}
+                      {% if form.price.errors %}
+                        <div class="text-danger small mt-1">
+                          {{ form.price.errors|striptags }}
+                        </div>
+                      {% endif %}
+                    </div>
+              
+                    <!-- Added Date -->
+                    <div class="mb-4 col-md-6">
+                      <label for="{{ form.added_date.id_for_label }}" class="form-label fw-semibold">{{ form.added_date.label }}</label>
+                      {{ form.added_date }}
+                      {% if form.added_date.errors %}
+                        <div class="text-danger small mt-1">
+                          {{ form.added_date.errors|striptags }}
+                        </div>
+                      {% endif %}
+                    </div>
+              
+                    <!-- Status -->
+                    <div class="mb-4 col-md-6">
+                      <label for="{{ form.status.id_for_label }}" class="form-label fw-semibold">{% trans "Holati" %}</label>
+                      {{ form.status }}
+                      {% if form.status.errors %}
+                        <div class="text-danger small mt-1">
+                          {{ form.status.errors|striptags }}
+                        </div>
+                      {% endif %}
+                    </div>
+              
+                    <!-- Comment -->
+                    <div class="col-12">
+                      <label class="form-label fw-semibold">
+                          {% if request.LANGUAGE_CODE == 'uz' %}
+                              {% trans "Izoh" %} (UZ)
+                          {% elif request.LANGUAGE_CODE == 'en' %}
+                              {% trans "Comment" %} (EN)
+                          {% elif request.LANGUAGE_CODE == 'ru' %}
+                              {% trans "Комментарий" %} (RU)
+                          {% endif %}
+                      </label>
+
+                      {% if request.LANGUAGE_CODE == 'uz' %}
+                          <textarea name="comment_uz" class="form-control" placeholder="{% trans 'Iltimos, izoh kiriting...' %}">{{ form.comment_uz.value }}</textarea>
+                      {% elif request.LANGUAGE_CODE == 'en' %}
+                          <textarea name="comment_en" class="form-control" placeholder="{% trans 'Please enter a comment...' %}">{{ form.comment_en.value }}</textarea>
+                      {% elif request.LANGUAGE_CODE == 'ru' %}
+                          <textarea name="comment_ru" class="form-control" placeholder="{% trans 'Пожалуйста, введите комментарий...' %}">{{ form.comment_ru.value }}</textarea>
+                      {% endif %}
+
+                      {% if request.LANGUAGE_CODE == 'uz' and form.comment_uz.errors %}
+                          <div class="text-danger small mt-1">{{ form.comment_uz.errors|striptags }}</div>
+                      {% elif request.LANGUAGE_CODE == 'en' and form.comment_en.errors %}
+                          <div class="text-danger small mt-1">{{ form.comment_en.errors|striptags }}</div>
+                      {% elif request.LANGUAGE_CODE == 'ru' and form.comment_ru.errors %}
+                          <div class="text-danger small mt-1">{{ form.comment_ru.errors|striptags }}</div>
+                      {% endif %}
+                    </div>
+
+                  </div>
+                     
+                  <!-- Submit button -->
+                  <div class="mt-4">
+                    <button type="submit" class="btn btn-success me-2">
+                      <i class="fas fa-save"></i> {% trans "Saqlash" %}
+                    </button>
+                    <a href="{% url 'expenses_list' %}" class="btn btn-secondary">{% trans "Bekor qilish" %}</a>
+                  </div>
+                </form>
+              </div>
+              
+              
+        </div>
+    </div>
+</div>
+{% endblock %}

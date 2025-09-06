@@ -1,0 +1,92 @@
+{% extends 'trip/base.html' %}
+{% load static %}
+{% block title %}Profil{% endblock %}
+
+{% block content %}
+<style>
+  body {
+    background: linear-gradient(to right, #7eb6e9, #4462f6);
+  }
+
+  .profile-card {
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    transition: transform 0.3s ease;
+  }
+
+  .profile-card:hover {
+    transform: translateY(-5px);
+  }
+
+  .profile-image {
+    border: 5px solid #2b037b;
+    transition: 0.3s ease;
+  }
+
+  .profile-image:hover {
+    transform: scale(1.05);
+    border-color: #101f8e;
+  }
+
+  .list-group-item {
+    background-color: #47dff6;
+    border: none;
+    border-bottom: 1px solid #0c7f79;
+  }
+
+  .btn-outline-primary {
+    background-color: #f8b500;
+    color: white;
+    font-weight: 600;
+    border: none;
+  }
+
+  .btn-outline-primary:hover {
+    background-color: #d35c0d;
+  }
+
+</style>
+
+<div class="container d-flex justify-content-center align-items-center" style="min-height: 90vh;">
+  <div class="card profile-card p-4" style="width: 500px;">
+    <div class="text-center mb-4">
+      {% if user.profile.image.url %}
+        <img src="{{ user.profile.image.url }}" alt="Profil rasmi"
+             class="rounded-circle profile-image shadow" width="140" height="140"
+             style="object-fit: cover;">
+      {% else %}
+        <img src="{% static 'trip/images/default-user.png' %}" alt="Default profil rasmi"
+             class="rounded-circle profile-image shadow" width="140" height="140"
+             style="object-fit: cover;">
+      {% endif %}
+    </div>
+
+    <h4 class="text-center text-dark mb-3">{{ user.username }}</h4>
+
+    <ul class="list-group mb-3">
+      <li class="list-group-item"><strong>Ism:</strong> {{ user.first_name }}</li>
+      <li class="list-group-item"><strong>Familiya:</strong> {{ user.last_name }}</li>
+      <li class="list-group-item"><strong>Email:</strong> {{ user.email }}</li>
+      {% if user.profile.phone %}
+      <li class="list-group-item"><strong>Telefon:</strong> {{ user.profile.phone }}</li>
+      {% endif %}
+      {% if user.profile.bio %}
+      <li class="list-group-item"><strong>Bio:</strong> {{ user.profile.bio }}</li>
+      {% endif %}
+    </ul>
+    
+    <a href="{% url 'profile_edit' %}" class="btn btn-outline-primary w-100">✏️ Profilni tahrirlash</a>
+  </div>
+</div>
+
+<!-- Optional: Tooltip JS (if needed) -->
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    const tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
+    tooltipTriggerList.map(function (tooltipTriggerEl) {
+      return new bootstrap.Tooltip(tooltipTriggerEl);
+    });
+  });
+</script>
+{% endblock %}

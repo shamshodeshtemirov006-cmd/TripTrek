@@ -1,0 +1,67 @@
+
+{% extends 'trip/base.html' %}
+{% load static %}
+{% load i18n %}
+{% block content %}
+
+<div id="colorlib-main">
+    <section class="ftco-section ftco-no-pt ftco-no-pb bg-light">
+        <div class="container px-0">
+            <div class="row no-gutters">
+                {% for fav in favourites %}
+                    {% with place=fav.place %}
+                    <div class="col-md-4 d-flex">
+                        <div class="blog-entry ftco-animate active">
+                            <div class="carousel-blog owl-carousel">
+                                {% if place.image_1 %}
+                                <div class="item">
+                                    <a href="{% url 'place_detail' place.id %}" class="img"
+                                       style="background-image: url({{place.image_1.url}});"></a>
+                                </div>
+                                {% endif %}
+                                {% if place.image_2 %}
+                                <div class="item">
+                                    <a href="{% url 'place_detail' place.id %}" class="img"
+                                       style="background-image: url({{place.image_2.url}});"></a>
+                                </div>
+                                {% endif %}
+                            </div>
+
+                            <div class="text p-4">
+                                <h3 class="mb-2">
+                                    <a href="{% url 'place_detail' place.id %}">
+                                        {% if request.LANGUAGE_CODE == 'uz' %}
+                                        {{ place.title_uz }}
+                                        {% elif request.LANGUAGE_CODE == 'ru' %}
+                                        {{ place.title_ru }}
+                                        {% elif request.LANGUAGE_CODE == 'en' %}
+                                        {{ place.title_en }}
+                                        {% endif %}
+                                        </a>
+                                </h3>
+                                <div class="meta-wrap">
+                                    <p class="meta">
+                                        <span><i class="icon-calendar mr-2"></i>{{ place.updated_date|date:"Y-m-d" }}</span>
+                                        <span><a href="{% url 'place_detail' place.id %}"><i class="icon-folder-o mr-2"></i>{% trans "Travel" %}</a></span>
+                                        <span class="btn btn-outline-danger"><a href="{% url 'remove_favorite' fav.place.id %}"><i class="icon-heart mr-2"></i>{% trans "O'chirish" %}</a></span>
+                                    </p>
+                                </div>
+                                <p>
+                                    <a href="{% url 'place_detail' place.id %}" class="btn-custom">{% trans "Read More" %} <span class="ion-ios-arrow-forward"></span></a>
+                                </p>
+                               
+                            </div>
+                        </div>
+                    </div>
+                    {% endwith %}
+                {% empty %}
+                    <div class="col-12 text-center p-5">
+                        <h4>{% trans "Hozircha sevimli joylar yo'q." %}</h4>
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+</div><!-- END COLORLIB-MAIN -->
+
+{% endblock %}

@@ -1,0 +1,426 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2025-08-12 14:53+0500\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: .\Trip\forms.py:49 .\Trip\templates\trip\registeration\login.html:12
+msgid "Foydalanuvchi nomi"
+msgstr "Foydalanuvchi nomi"
+
+#: .\Trip\forms.py:50
+msgid "Elektron pochta"
+msgstr "Elektron pochta"
+
+#: .\Trip\forms.py:51 .\Trip\templates\trip\registeration\login.html:16
+msgid "Parol"
+msgstr "Parol"
+
+#: .\Trip\forms.py:52
+msgid "Parolni tasdiqlash"
+msgstr "Parolni tasdiqlash"
+
+#: .\Trip\forms.py:57
+msgid "Bu foydalanuvchi nomi allaqachon mavjud."
+msgstr "Bu foydalanuvchi nomi allaqachon mavjud."
+
+#: .\Trip\templates\trip\base.html:91
+msgid "Home"
+msgstr "Bosh sahifa"
+
+#: .\Trip\templates\trip\base.html:97
+#: .\Trip\templates\trip\hotel_detail.html:74
+#: .\Trip\templates\trip\hotel_detail.html:183
+#: .\Trip\templates\trip\place_detail.html:74
+#: .\Trip\templates\trip\place_detail.html:187
+#: .\Trip\templates\trip\restaurant_detail.html:74
+#: .\Trip\templates\trip\restaurant_detail.html:182
+msgid "Hotels"
+msgstr "Mehmonxonalar"
+
+#: .\Trip\templates\trip\base.html:98
+#: .\Trip\templates\trip\hotel_detail.html:75
+#: .\Trip\templates\trip\hotel_detail.html:184
+#: .\Trip\templates\trip\place_detail.html:75
+#: .\Trip\templates\trip\place_detail.html:188
+#: .\Trip\templates\trip\restaurant_detail.html:75
+#: .\Trip\templates\trip\restaurant_detail.html:183
+msgid "Restaurants"
+msgstr "Restoranlar"
+
+#: .\Trip\templates\trip\base.html:104 .\Trip\templates\trip\base.html:107
+msgid "Expenses"
+msgstr "Xarajatlar"
+
+#: .\Trip\templates\trip\base.html:105 .\Trip\templates\trip\base.html:108
+msgid "Tours"
+msgstr "Sayohatlar"
+
+#: .\Trip\templates\trip\base.html:110
+msgid "Favourites"
+msgstr "Sevimlilar"
+
+#: .\Trip\templates\trip\base.html:114
+msgid "Languages"
+msgstr "Til"
+
+#: .\Trip\templates\trip\base.html:118
+msgid "Ingliz tili"
+msgstr "Ingliz tili"
+
+#: .\Trip\templates\trip\base.html:119
+msgid "Rus tili"
+msgstr "Rus tili"
+
+#: .\Trip\templates\trip\base.html:121
+msgid "Uzbek"
+msgstr "O'zbek tili"
+
+#: .\Trip\templates\trip\base.html:122
+msgid "Russian"
+msgstr "Rus tili"
+
+#: .\Trip\templates\trip\base.html:124
+msgid "Узбекский"
+msgstr "O'zbek tili"
+
+#: .\Trip\templates\trip\base.html:125
+msgid "Английский"
+msgstr "Ingliz tili"
+
+#: .\Trip\templates\trip\base.html:152
+msgid "Profile"
+msgstr "Profil"
+
+#: .\Trip\templates\trip\base.html:153
+msgid "Logout"
+msgstr "Chiqish"
+
+#: .\Trip\templates\trip\base.html:155
+#: .\Trip\templates\trip\registeration\login.html:19
+msgid "Kirish"
+msgstr "Kirish"
+
+#: .\Trip\templates\trip\base.html:156
+#: .\Trip\templates\trip\registeration\login.html:22
+#: .\Trip\templates\trip\registeration\register.html:6
+#: .\Trip\templates\trip\registeration\register.html:11
+#: .\Trip\templates\trip\registeration\register.html:23
+msgid "Ro‘yxatdan o‘tish"
+msgstr "Ro‘yxatdan o‘tish"
+
+#: .\Trip\templates\trip\base.html:160
+msgid "Copyright"
+msgstr "Mualliflik huquqi"
+
+#: .\Trip\templates\trip\base.html:160
+msgid "All Rights Reserved"
+msgstr "Barcha huquqlar himoyalangan"
+
+#: .\Trip\templates\trip\base.html:160
+msgid "This template is made with"
+msgstr "Ushbu shablon yaratilgan"
+
+#: .\Trip\templates\trip\expense_form.html:36
+msgid "Xarajatni tahrirlash"
+msgstr "Xarajatni tahrirlash"
+
+#: .\Trip\templates\trip\expense_form.html:38
+msgid "Yangi xarajat qo‘shish"
+msgstr "Yangi xarajat qo‘shish"
+
+#: .\Trip\templates\trip\expense_form.html:86
+msgid "Narxi"
+msgstr "Narxi"
+
+#: .\Trip\templates\trip\expense_form.html:108
+#: .\Trip\templates\trip\hotel_detail.html:41
+#: .\Trip\templates\trip\place_detail.html:41
+#: .\Trip\templates\trip\restaurant_detail.html:41
+msgid "Holati"
+msgstr "Holati"
+
+#: .\Trip\templates\trip\expense_form.html:121
+#: .\Trip\templates\trip\hotel_detail.html:212
+#: .\Trip\templates\trip\place_detail.html:216
+#: .\Trip\templates\trip\restaurant_detail.html:211
+msgid "Izoh"
+msgstr "Izoh"
+
+#: .\Trip\templates\trip\expense_form.html:123
+#, fuzzy
+#| msgid "Comments"
+msgid "Comment"
+msgstr "Izohlar"
+
+#: .\Trip\templates\trip\expense_form.html:125
+msgid "Комментарий"
+msgstr "Izoh"
+
+#: .\Trip\templates\trip\expense_form.html:130
+msgid "Iltimos, izoh kiriting..."
+msgstr "Iltimos, izoh kiriting..."
+
+#: .\Trip\templates\trip\expense_form.html:132
+msgid "Please enter a comment..."
+msgstr "Iltimos, izoh kiriting..."
+
+#: .\Trip\templates\trip\expense_form.html:134
+msgid "Пожалуйста, введите комментарий..."
+msgstr "Iltimos, izoh kiriting..."
+
+#: .\Trip\templates\trip\expense_form.html:151
+#: .\Trip\templates\trip\index.html:38 .\Trip\templates\trip\tour_form.html:214
+msgid "Saqlash"
+msgstr "Saqlash"
+
+#: .\Trip\templates\trip\expense_form.html:153
+#: .\Trip\templates\trip\expenses_list.html:94
+#: .\Trip\templates\trip\tours.html:116
+msgid "Bekor qilish"
+msgstr "Bekor qilish"
+
+#: .\Trip\templates\trip\expenses_list.html:13
+msgid "Xarajatlar"
+msgstr "Xarajatlar"
+
+#: .\Trip\templates\trip\expenses_list.html:17
+#: .\Trip\templates\trip\tours.html:16
+msgid "Qo‘shish"
+msgstr "Qo‘shish"
+
+#: .\Trip\templates\trip\expenses_list.html:81
+msgid "Hozircha xarajatlar yo‘q."
+msgstr "Hozircha xarajatlar yo‘q."
+
+#: .\Trip\templates\trip\expenses_list.html:90
+msgid "Rostdan ham ushbu xarajatni o‘chirmoqchimisiz?"
+msgstr "Rostdan ham ushbu xarajatni o‘chirmoqchimisiz?"
+
+#: .\Trip\templates\trip\expenses_list.html:95
+#: .\Trip\templates\trip\tours.html:117
+msgid "O‘chirish"
+msgstr "O‘chirish"
+
+#: .\Trip\templates\trip\favourites.html:45 .\Trip\templates\trip\index.html:37
+msgid "Travel"
+msgstr "Sayohat"
+
+#: .\Trip\templates\trip\favourites.html:46
+#, fuzzy
+#| msgid "O‘chirish"
+msgid "O'chirish"
+msgstr "O‘chirish"
+
+#: .\Trip\templates\trip\favourites.html:50
+#: .\Trip\templates\trip\hotels.html:38 .\Trip\templates\trip\index.html:44
+#: .\Trip\templates\trip\restaurants.html:38
+msgid "Read More"
+msgstr "Batafsil"
+
+#: .\Trip\templates\trip\favourites.html:59
+msgid "Hozircha sevimli joylar yo'q."
+msgstr "Hozircha sevimli joylar yo'q."
+
+#: .\Trip\templates\trip\hotel_detail.html:32
+#: .\Trip\templates\trip\place_detail.html:32
+#: .\Trip\templates\trip\restaurant_detail.html:32
+msgid "Shahar"
+msgstr "Shahar"
+
+#: .\Trip\templates\trip\hotel_detail.html:50
+#: .\Trip\templates\trip\place_detail.html:50
+#: .\Trip\templates\trip\restaurant_detail.html:50
+msgid "Qo‘shilgan sana"
+msgstr "Qo‘shilgan sana"
+
+#: .\Trip\templates\trip\hotel_detail.html:118
+#: .\Trip\templates\trip\place_detail.html:118
+#: .\Trip\templates\trip\restaurant_detail.html:118
+msgid "ta izoh"
+msgstr "ta izoh"
+
+#: .\Trip\templates\trip\hotel_detail.html:136
+#: .\Trip\templates\trip\place_detail.html:137
+#: .\Trip\templates\trip\restaurant_detail.html:136
+msgid "Hozircha izohlar yo‘q."
+msgstr "Hozircha izohlar yo‘q."
+
+#: .\Trip\templates\trip\hotel_detail.html:148
+#: .\Trip\templates\trip\place_detail.html:150
+#: .\Trip\templates\trip\restaurant_detail.html:148
+#, fuzzy
+#| msgid "Izoh yozish"
+msgid "Izoh yozing..."
+msgstr "Izoh yozish"
+
+#: .\Trip\templates\trip\hotel_detail.html:156
+#: .\Trip\templates\trip\place_detail.html:158
+#: .\Trip\templates\trip\restaurant_detail.html:156
+msgid "Izoh yozish uchun avval login qiling"
+msgstr "Izoh yozish uchun avval login qiling"
+
+#: .\Trip\templates\trip\hotel_detail.html:181
+#: .\Trip\templates\trip\place_detail.html:185
+#: .\Trip\templates\trip\restaurant_detail.html:180
+msgid "Categories"
+msgstr "Toifalar"
+
+#: .\Trip\templates\trip\hotel_detail.html:192
+msgid "Mashhur Mehmonxonalar"
+msgstr "Mashhur Mehmonxonalar"
+
+#: .\Trip\templates\trip\hotels.html:34
+msgid "Hotel"
+msgstr "Mehmonxona"
+
+#: .\Trip\templates\trip\hotels.html:35
+#: .\Trip\templates\trip\restaurants.html:35
+msgid "Comments"
+msgstr "Izohlar"
+
+#: .\Trip\templates\trip\place_detail.html:196
+msgid "Mashhur joylar"
+msgstr "Mashhur joylar"
+
+#: .\Trip\templates\trip\registeration\login.html:4
+#: .\Trip\templates\trip\registeration\register.html:26
+msgid "Login"
+msgstr "Kirish"
+
+#: .\Trip\templates\trip\registeration\login.html:8
+msgid "Tizimga kirish"
+msgstr "Tizimga kirish"
+
+#: .\Trip\templates\trip\registeration\login.html:22
+msgid "Hisobingiz yo‘qmi?"
+msgstr "Hisobingiz yo‘qmi?"
+
+#: .\Trip\templates\trip\registeration\register.html:26
+
+msgid "Foydalanuvchi hisobingiz bormi?"
+msgstr "Foydalanuvchi hisobingiz bormi?"
+
+#: .\Trip\templates\trip\restaurant_detail.html:191
+msgid "Mashhur Restoranlar"
+msgstr "Mashhur Restoranlar"
+
+#: .\Trip\templates\trip\restaurants.html:34
+msgid "Restoran"
+msgstr "Restoran"
+
+#: .\Trip\templates\trip\tour_form.html:115
+msgid "Orqaga"
+msgstr "Orqaga"
+
+#: .\Trip\templates\trip\tour_form.html:127
+#: .\Trip\templates\trip\tour_form.html:128
+#: .\Trip\templates\trip\tour_form.html:129
+msgid "Sarlavha"
+msgstr "Sarlavha"
+
+#: .\Trip\templates\trip\tour_form.html:142
+#, fuzzy
+#| msgid "Sayohat nomi"
+msgid "Sayohat statusi"
+msgstr "Sayohat nomi"
+
+#: .\Trip\templates\trip\tour_form.html:148
+msgid "Boshlanish sanasi"
+msgstr "Boshlanish sanasi"
+
+#: .\Trip\templates\trip\tour_form.html:154
+msgid "Tugash sanasi"
+msgstr "Tugash sanasi"
+
+#: .\Trip\templates\trip\tour_form.html:161
+#: .\Trip\templates\trip\tour_form.html:162
+#: .\Trip\templates\trip\tour_form.html:163
+msgid "Tavsif"
+msgstr "Tavsif"
+
+#: .\Trip\templates\trip\tour_form.html:166
+msgid "Sayohat haqida qisqacha maʼlumot kiriting..."
+msgstr "Sayohat haqida qisqacha maʼlumot kiriting..."
+
+#: .\Trip\templates\trip\tour_form.html:168
+msgid "Enter a short description about the tour..."
+msgstr "Sayohat haqida qisqacha maʼlumot kiriting..."
+
+#: .\Trip\templates\trip\tour_form.html:170
+msgid "Введите краткое описание тура..."
+msgstr "Sayohat haqida qisqacha maʼlumot kiriting..."
+
+#: .\Trip\templates\trip\tour_form.html:199
+#, fuzzy
+#| msgid "Sayohat nomi"
+msgid "Sayohat rasmi"
+msgstr "Sayohat nomi"
+
+#: .\Trip\templates\trip\tour_form.html:202
+msgid "Rasm yuklash yoki o'zgartirish"
+msgstr "Rasm yuklash yoki o'zgartirish"
+
+#: .\Trip\templates\trip\tours.html:13
+msgid "Sayohatlar"
+msgstr "Sayohatlar"
+
+#: .\Trip\templates\trip\tours.html:30
+msgid "Rasm yo‘q"
+msgstr "Rasm yo‘q"
+
+#: .\Trip\templates\trip\tours.html:72
+msgid "Boshlanish"
+msgstr "Boshlanish"
+
+#: .\Trip\templates\trip\tours.html:77
+msgid "Tugash"
+msgstr "Tugash"
+
+#: .\Trip\templates\trip\tours.html:98
+msgid "Hozircha sayohatlar yo‘q."
+msgstr "Hozircha sayohatlar yo‘q."
+
+#: .\Trip\templates\trip\tours.html:112
+#, fuzzy
+#| msgid "Rostdan ham ushbu xarajatni o‘chirmoqchimisiz?"
+msgid "Rostdan ham ushbu sayohatni o‘chirmoqchimisiz?"
+msgstr "Rostdan ham ushbu xarajatni o‘chirmoqchimisiz?"
+
+#~ msgid "Nomi"
+#~ msgstr "Nomi"
+
+#~ msgid "Sana"
+#~ msgstr "Sana"
+
+#~ msgid "Status"
+#~ msgstr "Status"
+
+#~ msgid "Amallar"
+#~ msgstr "Amallar"
+
+#~ msgid "Tahrirlash"
+#~ msgstr "Tahrirlash"
+
+#~ msgid "Sarlavha "
+#~ msgstr "Sarlavha "
+
+#~ msgid "Rasm"
+#~ msgstr "Rasm"
+
+#~ msgid "Ta'rifi"
+#~ msgstr "Ta'rifi"

@@ -1,0 +1,231 @@
+{% extends 'trip/base.html' %}
+{% load static %}
+{% load i18n %}
+
+{% block content %}
+<div id="colorlib-main">
+  <section class="ftco-section ftco-no-pt ftco-no-pb">
+    <div class="container px-0">
+      <div class="row d-flex no-gutters">
+        <!-- Main content -->
+        <div class="col-lg-8 px-md-5 py-5">
+          <div class="row">
+            <div class="col-12">
+              <h1 class="mb-3">
+                {% if request.LANGUAGE_CODE == 'uz' %}
+                {{ place.title_uz }}
+                {% elif request.LANGUAGE_CODE == 'ru' %}
+                {{ place.title_ru }}
+                {% elif request.LANGUAGE_CODE == 'en' %}
+                {{ place.title_en }}
+                {% endif %}
+                </h1>
+
+              {% if place.image_1 %}
+              
+              <div class="mb-4">
+                <img src="{{ place.image_1.url }}" alt="{{ place.title_uz }}" class="img-fluid w-100 rounded shadow-sm">
+              </div>
+              {% endif %}
+              <!-- Info -->
+            <div class="col-12 mb-4">
+                <ul class="list-unstyled">
+                  <li><strong>{% trans "Shahar" %}:</strong> 
+                    {% if request.LANGUAGE_CODE == 'uz' %}
+                    {{ place.city.city_uz }}
+                    {% elif request.LANGUAGE_CODE == 'ru' %}
+                    {{ place.city.city_ru }}
+                    {% elif request.LANGUAGE_CODE == 'en' %}
+                    {{ place.city.city_en }}
+                    {% endif %}
+                    </li>
+                  <li><strong>{% trans "Holati" %}:</strong> 
+                    {% if request.LANGUAGE_CODE == 'uz' %}
+                    {{ place.status.status_uz }}
+                    {% elif request.LANGUAGE_CODE == 'ru' %}
+                    {{ place.status.status_ru }}
+                    {% elif request.LANGUAGE_CODE == 'en' %}
+                    {{ place.status.status_en }}
+                    {% endif %}
+                    </li>
+                  <li><strong>{% trans "Qo‘shilgan sana" %}:</strong> {{ place.updated_date|date:"Y-m-d" }}</li>
+                </ul>
+              </div>
+
+             
+              <p class="text-break" style="white-space: pre-line;">
+                {% if request.LANGUAGE_CODE == 'uz' %}
+                {{ place.description_uz }}
+                {% elif request.LANGUAGE_CODE == 'ru' %}
+                {{ place.description_ru }}  
+                {% elif request.LANGUAGE_CODE == 'en' %}
+                {{ place.description_en }}
+                {% endif %}
+              </p>
+              
+
+              {% if place.image_2 %}
+              <div class="mb-4">
+                <img src="{{ place.image_2.url }}" alt="{{ place.title_uz }}" class="img-fluid w-100 rounded shadow-sm">
+              </div>
+              {% endif %}
+
+              <div class="tag-widget post-tag-container mb-5 mt-5">
+                <div class="tagcloud">
+                  <a href="{% url 'hotels' %}" class="tag-cloud-link">{% trans "Hotels" %}</a>
+                  <a href="{% url 'restaurants' %}" class="tag-cloud-link">{% trans "Restaurants" %}</a>
+                  
+                </div>
+              </div>
+              <style>
+                .comment-wrapper {
+                  background-color: white;
+                  padding: 20px;
+                  border-top-left-radius: 16px;
+                  border-top-right-radius: 16px;
+                  box-shadow: 0 -4px 12px rgba(0,0,0,0.1);
+                  max-height: 60vh;
+                  overflow-y: auto;
+                }
+                
+                /* Har bir izoh */
+                .comment {
+                  display: flex;
+                  margin-bottom: 15px;
+                }
+                
+                .comment .vcard img {
+                  width: 40px;
+                  height: 40px;
+                  border-radius: 50%;
+                  object-fit: cover;
+                  margin-right: 10px;
+                }
+                
+                .comment-body h3 {
+                  margin: 0;
+                  font-size: 14px;
+                  font-weight: 600;
+                }
+                
+                .comment-body .meta {
+                  font-size: 12px;
+                  color: gray;
+                  margin-bottom: 4px;
+                }
+                </style>
+                
+              <div class="pt-5 mt-5 comment-wrapper">
+                <h3 class="mb-5 font-weight-bold">{{ comments.count }} {% trans "ta izoh" %}</h3>
+                <ul class="comment-list">
+                  {% for comment in comments %}
+                    <li class="comment">
+                      <div class="vcard bio">
+                        {% if comment.user.profile.image %}
+                          <img src="{{ comment.user.profile.image.url}}" alt="Image placeholder">
+                        {% else %}
+                          <img src="{% static 'trip/images/default-user.png' %}" alt="Image placeholder">
+                        {% endif %}
+                        
+                      </div>
+                      <div class="comment-body">
+                        <h3>{{ comment.user.username }}</h3>
+                        <div class="meta">{{ comment.created_at|date:"F d, Y H:i" }}</div>
+                        <p>{{ comment.text }}</p>
+                      </div>
+                    </li>
+                  {% empty %}
+                    <p>{% trans "Hozircha izohlar yo‘q." %}</p>
+                  {% endfor %}
+                </ul>
+              </div>
+             
+                
+                <!-- Izoh yozish formasi (TripTrek) -->
+              <div class="comment-form-wrap mt-4">
+                {% if user.is_authenticated %}
+                  <form method="post" class="d-flex align-items-center p-2 bg-white rounded shadow-sm">
+                    {% csrf_token %}
+                    <input type="text" name="text" id="id_text"
+                          class="form-control border-0 shadow-none"
+                          placeholder="{% trans 'Izoh yozing...' %}" required>
+                    <button type="submit" class="btn btn-primary ms-2">
+                      <i class="fas fa-paper-plane"></i>
+                    </button>
+                  </form>
+                {% else %}
+                  <div class="alert alert-warning text-center shadow-sm" role="alert">
+                    <i class="fas fa-info-circle me-1"></i>
+                    <a href="{% url 'login' %}" class="alert-link">{% trans "Izoh yozish uchun avval login qiling" %}</a>
+                  </div>
+                {% endif %}
+              </div>
+
+
+
+              
+             
+            </div>
+          </div>
+        </div>
+
+        <!-- Sidebar -->
+        <div class="col-lg-4 sidebar ftco-animate bg-light pt-5">
+          <!-- Search form -->
+          <div class="sidebar-box pt-md-4">
+            <form  method="get" action="{% url 'index' %}" class="search-form">
+              <div class="form-group">
+                <span class="icon icon-search"></span>
+                <input type="text" name = "q" class="form-control" placeholder="Search">
+              </div>
+            </form>
+          </div>
+
+          <!-- Categories -->
+          <div class="sidebar-box ftco-animate">
+            <h3 class="sidebar-heading">{% trans "Categories" %}</h3>
+            <ul class="categories">
+              <li><a href="{% url 'hotels' %}">{% trans "Hotels" %} </a></li>
+              <li><a href="{% url 'restaurants' %}">{% trans "Restaurants" %}</a></li>
+
+              
+            </ul>
+          </div>
+
+          <!-- Popular Articles -->
+          <div class="sidebar-box ftco-animate">
+            <h3 class="sidebar-heading">{% trans "Mashhur joylar" %}</h3>
+          
+            {% for place in popular_places %}
+              <div class="block-21 mb-4 d-flex">
+                <a href="{% url 'place_detail' place.id %}" class="blog-img mr-4"
+                   style="background-image: url('{{ place.image_1.url }}');"></a>
+                <div class="text">
+                  <h3 class="heading">
+                    <a href="{% url 'place_detail' place.id %}">
+                      {% if request.LANGUAGE_CODE == 'uz' %}
+                        {{ place.title_uz }}
+                      {% elif request.LANGUAGE_CODE == 'ru' %}
+                        {{ place.title_ru }}
+                      {% else %}
+                        {{ place.title_en }}
+                      {% endif %}
+                    </a>
+                  </h3>
+                  <div class="meta">
+                    <div><span class="icon-calendar"></span> {{ place.updated_date|date:"M d, Y" }}</div>
+                    <div><span class="icon-comment"></span> {{ place.comments.count }} {% trans "Izoh" %}</div>
+                  </div>
+                </div>
+              </div>
+            {% endfor %}
+          </div>
+          
+
+          
+        </div><!-- END sidebar -->
+      </div>
+    </div>
+  </section>
+</div>
+{% endblock %}
